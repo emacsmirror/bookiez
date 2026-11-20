@@ -567,6 +567,16 @@ This is not used any more.")
 				    (vector (format-time-string "%Y-%m-%d")))))
   (bookiez-mark-as-read t "reading"))
 
+(defun bookiez-unmark-as-ongoing (new-status)
+  "Unmark the book under point as being in the process of being read."
+  (interactive (list (completing-read "New status: " '("read" "unread"))))
+  (bookiez--possibly-read-database)
+  (let ((book (vtable-current-object)))
+    (unless book
+      (error "No book on the current line"))
+      (bookiez-set book :started-dates nil))
+  (bookiez-mark-as-read t new-status))
+
 (defun bookiez-jump-to-ongoing ()
   "Jump to the book being read.
 If there are several, visit each one in turn."
