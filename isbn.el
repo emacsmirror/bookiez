@@ -234,18 +234,21 @@ If ALL-RESULTS, return the results from all providors."
 (defun isbn-parse-openlibrary (_status vector index _find-isbn)
   (goto-char (point-min))
   (when (search-forward "\n\n" nil t)
-    (when-let ((data (json-read)))
-      (let ((book (elt (cdr (assq 'docs data)) 0)))
-	(setcdr (aref vector index)
-		(list :title (cdr (assq 'title book))
-		      :author (string-join (cdr (assq 'author_name book))
-					   ", ")
-		      :date (format
-			     "%04d-01-01" (cdr (assq 'first_publish_year book)))
-		      :thumbnail
-		      (format
-		       "https://covers.openlibrary.org/b/olid/%s-L.jpg"
-		       (cdr (assq 'cover_edition_key book))))))))
+    (when-let ((data (json-read))
+	       (books (cdr (assq 'docs data))))
+      (when (cl-plusp (length books))
+	(let ((book (elt books 0)))
+	  (setcdr
+	   (aref vector index)
+	   (list :title (cdr (assq 'title book))
+		 :author (string-join (cdr (assq 'author_name book))
+				      ", ")
+		 :date (format
+			"%04d-01-01" (cdr (assq 'first_publish_year book)))
+		 :thumbnail
+		 (format
+		  "https://covers.openlibrary.org/b/olid/%s-L.jpg"
+		  (cdr (assq 'cover_edition_key book)))))))))
   (kill-buffer (current-buffer)))
 
 (defun isbn-search-openlibrary (author)
