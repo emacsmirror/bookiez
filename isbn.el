@@ -241,10 +241,9 @@ If ALL-RESULTS, return the results from all providors."
 	  (setcdr
 	   (aref vector index)
 	   (list :title (cdr (assq 'title book))
-		 :author (string-join (cdr (assq 'author_name book))
-				      ", ")
-		 :date (format
-			"%04d-01-01" (cdr (assq 'first_publish_year book)))
+		 :author (string-join (cdr (assq 'author_name book)) ", ")
+		 :date (format "%04d-01-01"
+			       (cdr (assq 'first_publish_year book)))
 		 :thumbnail
 		 (format
 		  "https://covers.openlibrary.org/b/olid/%s-L.jpg"
